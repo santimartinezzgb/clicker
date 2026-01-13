@@ -8,38 +8,35 @@ import { Component, ElementRef, ViewChild, AfterViewInit, Renderer2 } from '@ang
 export class App implements AfterViewInit {
 
   @ViewChild('titulo') titulo!: ElementRef;
-  contador = document.getElementById("pulsaciones")?.textContent;
-  valorReinicio: number = 0;
-  valor = 0;
+  valor: number = 0;
   temporizador: number = 30;
   interval: any;
 
   constructor(private renderer: Renderer2) { }
 
   ngAfterViewInit(): void {
-    // ejemplo: cambiar color inicial
     this.renderer.setStyle(this.titulo.nativeElement, 'color', 'blue');
   }
 
-  incrementar(): void {
+  incrementarContador(): void {
     this.valor += 1;
     document.getElementById("pulsaciones")!.textContent = this.valor.toString();
   }
 
-  guardar(): void {
-    document.getElementById("pulsaciones")!.textContent = this.valorReinicio.toString();
-    this.valor = this.valorReinicio;
-  }
+  guardarPartida(): void { }
 
-  startTimer() {
+  iniciarTiempo() {
     this.interval = setInterval(() => {
       if (this.temporizador > 0) {
         this.temporizador--;
+        document.getElementById("temporizador")!.textContent = this.temporizador.toString();
       }
     }, 1000)
   }
 
-  pauseTimer() {
+  reiniciarPartida() {
     this.temporizador = 30;
+    this.valor = 0;
+    document.getElementById("pulsaciones")!.textContent = this.valor.toString();
   }
 }

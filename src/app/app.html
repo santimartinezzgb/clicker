@@ -1,4 +1,4 @@
-<!-- Cabecera -->
+<!-- === Cabecera === -->
 <section id="seccion_cabecera">
 
   <article id="articulo_tiempo">
@@ -8,21 +8,24 @@
 
   <article id="articulo_click">
     <p>CLICKS</p>
-    <p id="pulsaciones">0</p>
+    <p>{{ valor }}</p>
   </article>
 
 </section>
 
-<!-- Cuerpo -->
+<!-- === Cuerpo === -->
 <section id="seccion_cuerpo">
-  <button (click)="incrementar()" (click)="startTimer()">
+  <button id="boton_click" (click)="incrementarContador()" (click)="iniciarTiempo()">
     PUSH
   </button>
 </section>
 
-<!-- Pie -->
+<!-- === Pie === -->
 <section id="seccion_pie">
-  <button (click)="guardar()" (click)="pauseTimer()">
+  <button id="guardar_click" (click)="guardarPartida()">
     SAVE
+  </button>
+  <button id="pausar_click" (click)="reiniciarPartida()">
+    RESET
   </button>
 </section>
