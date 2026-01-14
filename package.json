@@ -6,8 +6,13 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "electron": "electron .",
+    "electron-dev": "ELECTRON_START_URL=http://localhost:4200 electron .",
+    "build-electron": "ng build --configuration production && electron .",
+    "start-all": "ng serve & sleep 5 && ELECTRON_START_URL=http://localhost:4200 electron ."
   },
+  "main": "electron.js",
   "prettier": {
     "printWidth": 100,
     "singleQuote": true,

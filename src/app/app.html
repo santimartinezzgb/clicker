@@ -1,31 +1,47 @@
-<!-- === Cabecera === -->
-<section id="seccion_cabecera">
+<!-- === CONTENEDOR PRINCIPAL === -->
+<div id="contenedor_juego">
+  <!-- === CABECERA === -->
+  <section id="seccion_cabecera">
+    <article id="articulo_tiempo">
+      <p>TIME</p>
+      <p class="valores">{{ temporizador }}</p>
+    </article>
+    <article id="articulo_click">
+      <p>CLICKS</p>
+      <p class="valores">{{ valor }}</p>
+    </article>
+  </section>
+  <!-- === CUERPO === -->
+  <section id="seccion_cuerpo">
+    <button id="boton_click"
+            (click)="incrementarContador()"
+            (click)="iniciarTiempo()">
+      PUSH
+    </button>
+  </section>
+  <!-- === BOTONES === -->
+  <section id="seccion_botones">
+    <button id="guardar_click"
+            (click)="guardarPartida()">
+      SAVE
+    </button>
+    <button id="reset_click"
+            (click)="reiniciarPartida()">
+      RESET
+    </button>
+  </section>
+</div>
 
-  <article id="articulo_tiempo">
-    <p>TIME</p>
-    <p>{{ temporizador }} segundos</p>
-  </article>
 
-  <article id="articulo_click">
-    <p>CLICKS</p>
-    <p>{{ valor }}</p>
-  </article>
+<!-- === CONTENEDOR PUNTUACIONES === -->
+<div id="contenedor_puntuaciones">
+  <!-- === CABECERA === -->
+  <section id="seccion_titulo">
+    <h1>PUNTUACIONES</h1>
+  </section>
+  <!-- === CUERPO === -->
+  <section id="seccion_tabla_puntuaciones">
+    <div id="tabla_puntuaciones"></div>
+  </section>
+</div>
 
-</section>
-
-<!-- === Cuerpo === -->
-<section id="seccion_cuerpo">
-  <button id="boton_click" (click)="incrementarContador()" (click)="iniciarTiempo()">
-    PUSH
-  </button>
-</section>
-
-<!-- === Pie === -->
-<section id="seccion_pie">
-  <button id="guardar_click" (click)="guardarPartida()">
-    SAVE
-  </button>
-  <button id="pausar_click" (click)="reiniciarPartida()">
-    RESET
-  </button>
-</section>

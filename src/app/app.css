@@ -1,8 +1,24 @@
-/* === CABECERA ===*/
+
+/* *********** CONTENEDOR JUEGO ********** */
+
+#contenedor_juego {
+    display: flex;
+    flex-direction: column;
+    width: 70%;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* === SECCIÓN CABECERA ===*/
 #seccion_cabecera {
     display: flex;
     width: 100%;
-    justify-content: space-around;
+    height: 15vh;
+    justify-content: center;
+    gap: 50px;
     background-color: burlywood;
 }
 
@@ -14,59 +30,92 @@
     justify-content: center;
 }
 
-/* === CUERPO === */
+.valores {
+    width: 120px;
+    font-size: 24px;
+    font-weight: bold;
+    margin: 0;
+    border: 2px solid black;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* === SECCIÓN CUERPO === */
 #seccion_cuerpo {
     display: flex;
     width: 100%;
-    height: 50vh;
+    height: 40vh;
     justify-content: center;
     align-items: center;
     background-color: rgb(201, 117, 117);
 }
 
 #boton_click {
-    width: 200px;
-    height: 200px;
+    width: 300px;
+    height: 300px;
     font-size: 16px;
     font-weight: bold;
-    border-radius: 100px;
+    border-radius: 200px;
 }
 
 #boton_click:hover {
     cursor: pointer;
 }
 
-/* === PIE === */
-#seccion_pie {
+/* === SECCIÓN BOTONES === */
+#seccion_botones {
     display: flex;
     width: 100%;
-    height: 20vh;
+    height: 10vh;
     justify-content: center;
-    gap: 30px;
+    gap: 50px;
     align-items: center;
     background-color: green;
 }
 
-#guardar_click {
+#guardar_click, #reset_click {
     width: 100px;
-    height: 50px;
+    height: 40px;
     font-size: 16px;
     border-radius: 10px;
     font-weight: bold;
 }
 
-#guardar_click:hover {
+#guardar_click:hover, #reset_click:hover {
     cursor: pointer;
 }
 
-#pausar_click {
-    width: 100px;
-    height: 50px;
-    font-size: 16px;
-    border-radius: 10px;
-    font-weight: bold;
+
+/* *********** CONTENEDOR PUNTUACIONES ********** */
+
+#contenedor_puntuaciones {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-#pausar_click:hover {
-    cursor: pointer;
+#seccion_titulo {
+    display: flex;
+    width: 100%;
+    height: 15vh;
+    justify-content: center;
+    align-items: center;
+    background-color: burlywood;
+}
+#seccion_tabla_puntuaciones {
+    display: flex;
+    width: 100%;
+    height: 50vh;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(201, 117, 117);
 }
