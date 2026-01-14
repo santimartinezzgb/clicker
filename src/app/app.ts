@@ -9,8 +9,9 @@ export class App implements AfterViewInit {
 
   @ViewChild('titulo') titulo!: ElementRef;
   valor: number = 0;
-  temporizador: number = 30;
+  temporizador: number = 10;
   interval: any;
+  clicksFinales: number = 0;
 
   constructor(private renderer: Renderer2) { }
 
@@ -23,20 +24,45 @@ export class App implements AfterViewInit {
     document.getElementById("pulsaciones")!.textContent = this.valor.toString();
   }
 
-  guardarPartida(): void { }
+  finalizarPartida(): void {
+    this.clicksFinales = this.valor;
+    clearInterval(this.interval);
 
-  iniciarTiempo() {
-    this.interval = setInterval(() => {
-      if (this.temporizador > 0) {
-        this.temporizador--;
-        document.getElementById("temporizador")!.textContent = this.temporizador.toString();
-      }
-    }, 1000)
+    //Guardar en db sqlite
+    const partida = {
+      pulsaciones: this.valor
+    };
+    console.log("Partida guardada:", partida);
+    alert(`¡Partida finalizada! Pulsaciones totales: ${this.valor}`);
   }
 
-  reiniciarPartida() {
-    this.temporizador = 30;
-    this.valor = 0;
+  iniciarTiempo() {
+    const i = setInterval(() => {
+
+      this.temporizador--;
+
+      // Actualizar el temporizador en la interfaz
+      document.getElementById("temporizador")!.textContent = this.temporizador.toString();
+
+      // Finalizar partida cuando el temporizador llega a 0
+      if (this.temporizador <= 0) {
+        clearInterval(i);
+        this.finalizarPartida();
+      }
+    }, 1000);
+    this.interval = i;
+  }
+
+  iniciarPartida() {
+    this.reiniciarMarcadores();
+    this.iniciarTiempo();
     document.getElementById("pulsaciones")!.textContent = this.valor.toString();
+  }
+
+  reiniciarMarcadores() {
+    this.valor = 0;
+    this.temporizador = 10;
+    document.getElementById("pulsaciones")!.textContent = this.valor.toString();
+    document.getElementById("temporizador")!.textContent = this.temporizador.toString();
   }
 }

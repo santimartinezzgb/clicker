@@ -5,8 +5,9 @@ html {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    height: 100%;
     font-family: Verdana, Geneva, Tahoma, sans-serif;
+    background-color: gray;
 }
 
 app-root {

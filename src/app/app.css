@@ -119,3 +119,17 @@
     align-items: center;
     background-color: rgb(201, 117, 117);
 }
+#tabla_puntuaciones {
+    background: white;
+    width: 80%;
+    height: 80%;
+    border-collapse: collapse;
+}
+#fila_tabla_encabezado {
+    font-weight: bold;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: 50px;
+    background-color: burlywood;
+}
