@@ -24,19 +24,14 @@
             <!-- Lista de puntuaciones -->
             <div class="fila_tabla" *ngFor="let puntuacion of puntuaciones; let i = index" [class.posicion-1]="i === 0"
                 [class.posicion-2]="i === 1" [class.posicion-3]="i === 2">
-                <div class="celda_tabla celda_posicion">
-                    <span class="numero_posicion">{{ i + 1 }}</span>
-                    <span class="medalla" *ngIf="i === 0">🥇</span>
-                    <span class="medalla" *ngIf="i === 1">🥈</span>
-                    <span class="medalla" *ngIf="i === 2">🥉</span>
-                </div>
+                <div class="celda_tabla celda_posicion">{{ i + 1 }}</div>
                 <div class="celda_tabla celda_nombre">{{ puntuacion.nombre }}</div>
                 <div class="celda_tabla celda_puntos">{{ puntuacion.puntos }}</div>
             </div>
         </div>
     </section>
 
-    <button (click)="navigateBack()" class="boton_volver">
-        Volver
+    <button (click)="exitApp()" id="boton_volver" (mouseenter)="onMouseEnterSalir()" (mouseleave)="onMouseLeaveSalir()">
+        <img [src]="iconoPuerta" alt="Volver" />
     </button>
 </div>

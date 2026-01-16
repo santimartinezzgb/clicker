@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 
@@ -12,7 +12,7 @@ import { CommonModule } from '@angular/common';
 export class InicioComponent {
     iconoPuerta: string = '/iconoPuertaCerrada.svg';
 
-    constructor(private router: Router) { }
+    constructor(private router: Router, private cdr: ChangeDetectorRef) { }
 
     navigateToMenu() {
         this.router.navigate(['/menu']);
@@ -20,10 +20,12 @@ export class InicioComponent {
 
     onMouseEnterSalir() {
         this.iconoPuerta = '/iconoPuertaAbierta.svg';
+        this.cdr.detectChanges();
     }
 
     onMouseLeaveSalir() {
         this.iconoPuerta = '/iconoPuertaCerrada.svg';
+        this.cdr.detectChanges();
     }
 
     exitApp() {

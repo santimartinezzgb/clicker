@@ -33,8 +33,8 @@
 
 #boton_volver {
     position: absolute;
-    bottom: 30px;
-    right: 30px;
+    bottom: 50px;
+    right: 50px;
     background: none;
     border: none;
     cursor: pointer;
@@ -42,7 +42,7 @@
 }
 
 #boton_volver img {
-    width: 100px;
+    width: 50px;
     height: auto;
     transition: transform 0.2s;
 }

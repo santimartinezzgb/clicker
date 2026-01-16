@@ -41,7 +41,7 @@ app.use(bodyParser.urlencoded({ extended: true }));
 app.get('/api/puntuaciones', (req, res) => {
     db.all("SELECT * FROM puntuaciones ORDER BY puntos DESC LIMIT 10", (err, rows) => {
         if (err) {
-            res.status(500).json({ error: err.message });
+            res.json({ error: err.message });
             return;
         }
         res.json(rows);

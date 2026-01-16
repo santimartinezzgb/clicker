@@ -14,14 +14,17 @@ import { FormsModule } from '@angular/forms';
 export class JuegoComponent implements AfterViewInit {
 
     @ViewChild('boton_click') boton_click!: ElementRef;
+    @ViewChild('tiempo') tiempoRef!: ElementRef;
+    @ViewChild('boton_volver') boton_volver!: ElementRef;
 
-    palabraBoton: string = "Iniciar";
     valor: number = 0;
     tiempo: number = 10;
     clicksFinales: number = 0;
     nombreUsuario: string = "";
     mostrarGuardar: boolean = false;
     guardando: boolean = false;
+    partidaActiva: boolean = false;
+    iconoPuerta = '/iconoPuertaCerrada.svg';
 
     get temporizador(): string {
         const minutos = Math.floor(this.tiempo / 60);
@@ -36,20 +39,14 @@ export class JuegoComponent implements AfterViewInit {
     }
 
     ngAfterViewInit(): void {
-        // Componente inicializado
-    }
-
-    activarPartida(): void {
-        if (this.palabraBoton === "Iniciar") {
-            this.iniciarPartida();
-        } else {
-            this.reiniciarMarcadores();
-            this.mostrarGuardar = false;
-        }
     }
 
     incrementarContador(): void {
-        if (this.tiempo > 0 && this.palabraBoton === "Reiniciar") {
+        if (!this.partidaActiva) {
+            this.iniciarPartida();
+            this.partidaActiva = true;
+        }
+        if (this.tiempo > 0 && this.partidaActiva) {
             this.valor += 1;
         }
     }
@@ -57,16 +54,19 @@ export class JuegoComponent implements AfterViewInit {
     finalizarPartida(): void {
         this.clicksFinales = this.valor;
         this.mostrarGuardar = true;
-        this.palabraBoton = "Iniciar";
+        this.partidaActiva = false;
         this.renderer.removeAttribute(this.boton_click.nativeElement, 'disabled');
+        this.cdr.detectChanges();
     }
 
     guardarPartida(): void {
+
         if (!this.nombreUsuario.trim()) {
             return;
         }
 
         this.guardando = true;
+        this.cdr.detectChanges();
         this.http.post('http://localhost:4000/api/puntuaciones', {
             nombre: this.nombreUsuario,
             puntos: this.valor
@@ -75,11 +75,14 @@ export class JuegoComponent implements AfterViewInit {
                 this.guardando = false;
                 this.mostrarGuardar = false;
                 this.nombreUsuario = "";
+                this.partidaActiva = false;
                 this.reiniciarMarcadores();
+                this.cdr.detectChanges();
             },
             error: (err) => {
                 console.error(err);
                 this.guardando = false;
+                this.cdr.detectChanges();
             }
         });
     }
@@ -87,14 +90,17 @@ export class JuegoComponent implements AfterViewInit {
     cancelarGuardar(): void {
         this.mostrarGuardar = false;
         this.nombreUsuario = "";
+        this.partidaActiva = false;
         this.reiniciarMarcadores();
+        this.cdr.detectChanges();
     }
 
     iniciarTiempo(): void {
         this.zone.run(() => {
             const intervalo = setInterval(() => {
                 this.tiempo--;
-                this.cdr.detectChanges();
+                this.cdr.detectChanges();// Actualiza la vista
+
 
                 if (this.tiempo === 0) {
                     clearInterval(intervalo);
@@ -105,7 +111,6 @@ export class JuegoComponent implements AfterViewInit {
     }
 
     iniciarPartida(): void {
-        this.palabraBoton = "Reiniciar";
         this.reiniciarMarcadores();
         this.iniciarTiempo();
     }
@@ -113,5 +118,18 @@ export class JuegoComponent implements AfterViewInit {
     reiniciarMarcadores(): void {
         this.valor = 0;
         this.tiempo = 10;
+    }
+    onMouseEnterSalir() {
+        this.iconoPuerta = '/iconoPuertaAbierta.svg';
+        this.cdr.detectChanges();
+    }
+
+    onMouseLeaveSalir() {
+        this.iconoPuerta = '/iconoPuertaCerrada.svg';
+        this.cdr.detectChanges();
+    }
+
+    exitApp() {
+        this.router.navigate(['/menu']);
     }
 }
