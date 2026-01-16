@@ -1,20 +1,18 @@
 html {
-    display: flex;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
     height: 100%;
     font-family: Verdana, Geneva, Tahoma, sans-serif;
-    background-color: gray;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
 }
 
 app-root {
-    width: 150vh;
-    height: 80vh;
-    display: flex;
-    gap: 20px;
-    justify-content: center;
-    align-items: center;
+    width: 100%;
+    height: 100%;
+    display: block;
 }

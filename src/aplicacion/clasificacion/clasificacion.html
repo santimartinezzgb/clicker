@@ -1,0 +1,42 @@
+<div id="contenedor_ranking">
+    <section id="seccion_titulo">
+        <h1>TOP 10 CLASIFICACIÓN</h1>
+    </section>
+
+    <section id="seccion_tabla_puntuaciones">
+        <div id="tabla_puntuaciones">
+            <div id="fila_tabla_encabezado">
+                <div class="celda_tabla celda_posicion">Posición</div>
+                <div class="celda_tabla celda_nombre">Usuario</div>
+                <div class="celda_tabla celda_puntos">Clicks</div>
+            </div>
+
+            <!-- Estado de carga -->
+            <div *ngIf="cargando" class="mensaje_estado">
+                <p>Cargando puntuaciones...</p>
+            </div>
+
+            <!-- Sin puntuaciones -->
+            <div *ngIf="!cargando && puntuaciones.length === 0" class="mensaje_estado">
+                <p>No hay puntuaciones registradas aún</p>
+            </div>
+
+            <!-- Lista de puntuaciones -->
+            <div class="fila_tabla" *ngFor="let puntuacion of puntuaciones; let i = index" [class.posicion-1]="i === 0"
+                [class.posicion-2]="i === 1" [class.posicion-3]="i === 2">
+                <div class="celda_tabla celda_posicion">
+                    <span class="numero_posicion">{{ i + 1 }}</span>
+                    <span class="medalla" *ngIf="i === 0">🥇</span>
+                    <span class="medalla" *ngIf="i === 1">🥈</span>
+                    <span class="medalla" *ngIf="i === 2">🥉</span>
+                </div>
+                <div class="celda_tabla celda_nombre">{{ puntuacion.nombre }}</div>
+                <div class="celda_tabla celda_puntos">{{ puntuacion.puntos }}</div>
+            </div>
+        </div>
+    </section>
+
+    <button (click)="navigateBack()" class="boton_volver">
+        Volver
+    </button>
+</div>

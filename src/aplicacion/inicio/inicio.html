@@ -1,0 +1,8 @@
+<div id="contenedor_home">
+    <button (click)="navigateToMenu()" id="boton_inicio">
+        <img src="/iconoPc.svg" alt="Inicio" />
+    </button>
+    <button (click)="exitApp()" id="boton_salir" (mouseenter)="onMouseEnterSalir()" (mouseleave)="onMouseLeaveSalir()">
+        <img [src]="iconoPuerta" alt="Salir" />
+    </button>
+</div>

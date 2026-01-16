@@ -1,0 +1,49 @@
+<!-- === CONTENEDOR PRINCIPAL === -->
+<div id="contenedor_juego">
+    <!-- === CABECERA === -->
+    <section id="seccion_cabecera">
+        <article id="articulo_tiempo">
+            <p>TIEMPO</p>
+            <p class="valores">{{ temporizador }}</p>
+        </article>
+        <article id="articulo_click">
+            <p>CLICKS</p>
+            <p class="valores">{{ valor }}</p>
+        </article>
+    </section>
+    <!-- === CUERPO === -->
+    <section id="seccion_cuerpo">
+        <button id="boton_click" #boton_click (click)="incrementarContador()">
+            PULSAR
+        </button>
+    </section>
+    <!-- === BOTONES === -->
+    <section id="seccion_botones" *ngIf="!mostrarGuardar">
+        <button id="reset_click" (click)="activarPartida()">
+            {{ palabraBoton }}
+        </button>
+    </section>
+
+    <!-- === GUARDAR PUNTUACION === -->
+    <section id="seccion_guardar" *ngIf="mostrarGuardar">
+        <div class="modal_guardar">
+            <h2>¡Partida Finalizada!</h2>
+            <p class="puntuacion_final">Pulsaciones: <span>{{ clicksFinales }}</span></p>
+            <input type="text" [(ngModel)]="nombreUsuario" placeholder="Introduce tu nombre" class="input_nombre"
+                [disabled]="guardando" maxlength="20">
+            <div class="botones_guardar">
+                <button (click)="guardarPartida()" [disabled]="guardando || !nombreUsuario.trim()"
+                    class="boton_guardar">
+                    {{ guardando ? 'Guardando...' : 'Guardar' }}
+                </button>
+                <button (click)="cancelarGuardar()" [disabled]="guardando" class="boton_cancelar">
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <button (click)="navigateBack()" class="boton_volver_juego">
+        Volver
+    </button>
+</div>

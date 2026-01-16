@@ -2,15 +2,21 @@ import express from 'express';
 import bodyParser from 'body-parser';
 import cors from 'cors';
 import sqlite3 from 'sqlite3';
+import { fileURLToPath } from 'url';
+import { dirname, join } from 'path';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 const sqlite = sqlite3.verbose();
+const database = "puntuaciones.db";
 
-// Conectar a base de datos persistente
-const db = new sqlite.Database('./puntuaciones.db', (err) => {
+// Conectar a base de datos persistente en la carpeta api
+const dbPath = join(__dirname, database);
+const db = new sqlite.Database(dbPath, (err) => {
     if (err) {
         console.error('Error al conectar con la base de datos:', err);
     } else {
-        console.log('Conectado a la base de datos SQLite');
+        console.log('Conectado a la base de datos SQLite en:', dbPath);
     }
 });
 
@@ -18,12 +24,13 @@ const db = new sqlite.Database('./puntuaciones.db', (err) => {
 db.serialize(function () {
     db.run(`CREATE TABLE IF NOT EXISTS puntuaciones (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
+        nombre TEXT NOT NULL,
         puntos INTEGER NOT NULL
     )`);
 });
 
 const app = express();
-let port = process.env.PORT || 4000;
+let port = 4000;
 
 // Middlewares
 app.use(cors());
@@ -32,7 +39,7 @@ app.use(bodyParser.urlencoded({ extended: true }));
 
 // GET: Obtener todas las puntuaciones
 app.get('/api/puntuaciones', (req, res) => {
-    db.all("SELECT * FROM puntuaciones ORDER BY puntos DESC", (err, rows) => {
+    db.all("SELECT * FROM puntuaciones ORDER BY puntos DESC LIMIT 10", (err, rows) => {
         if (err) {
             res.status(500).json({ error: err.message });
             return;

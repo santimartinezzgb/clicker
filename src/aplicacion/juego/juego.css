@@ -1,0 +1,201 @@
+/* *********** CONTENEDOR JUEGO ********** */
+
+#contenedor_juego {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100vh;
+    background: black;
+}
+
+/* === SECCIÓN CABECERA ===*/
+#seccion_cabecera {
+    display: flex;
+    width: 100%;
+    height: 15vh;
+    justify-content: center;
+    gap: 50px;
+    background-color: transparent;
+    margin-top: 50px;
+}
+
+#articulo_tiempo,
+#articulo_click {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.valores {
+    width: 120px;
+    font-size: 24px;
+    font-weight: bold;
+    margin: 0;
+    border: 2px solid black;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* === SECCIÓN CUERPO === */
+#seccion_cuerpo {
+    display: flex;
+    width: 100%;
+    height: 40vh;
+    justify-content: center;
+    align-items: center;
+    background-color: transparent;
+}
+
+#boton_click {
+    width: 300px;
+    height: 300px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 200px;
+}
+
+#boton_click:hover {
+    cursor: pointer;
+}
+
+/* === SECCIÓN BOTONES === */
+#seccion_botones {
+    display: flex;
+    width: 100%;
+    height: 10vh;
+    justify-content: center;
+    gap: 50px;
+    align-items: center;
+    background-color: transparent;
+}
+
+#guardar_click,
+#reset_click {
+    width: 100px;
+    height: 40px;
+    font-size: 16px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+#guardar_click:hover,
+#reset_click:hover {
+    cursor: pointer;
+}
+
+/* === SECCIÓN GUARDAR === */
+#seccion_guardar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.modal_guardar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    background-color: white;
+    padding: 40px;
+    border-radius: 15px;
+    border: 3px solid black;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.modal_guardar h2 {
+    margin: 0;
+    font-size: 2rem;
+    color: #333;
+}
+
+.puntuacion_final {
+    font-size: 1.5rem;
+    margin: 0;
+    color: #555;
+}
+
+.puntuacion_final span {
+    font-weight: bold;
+    font-size: 2rem;
+    color: #000;
+}
+
+.input_nombre {
+    padding: 12px 20px;
+    font-size: 1.2rem;
+    border: 2px solid #333;
+    border-radius: 8px;
+    width: 250px;
+    text-align: center;
+}
+
+.input_nombre:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+.botones_guardar {
+    display: flex;
+    gap: 15px;
+}
+
+.boton_guardar,
+.boton_cancelar {
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid black;
+    transition: all 0.2s;
+}
+
+.boton_guardar {
+    background-color: #28a745;
+    color: white;
+}
+
+.boton_guardar:hover:not(:disabled) {
+    background-color: #218838;
+    transform: scale(1.05);
+}
+
+.boton_guardar:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.boton_cancelar {
+    background-color: #dc3545;
+    color: white;
+}
+
+.boton_cancelar:hover:not(:disabled) {
+    background-color: #c82333;
+    transform: scale(1.05);
+}
+
+.boton_cancelar:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.boton_volver_juego {
+    margin-top: 20px;
+    padding: 10px 30px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    background-color: white;
+    border: 2px solid black;
+    border-radius: 10px;
+    font-weight: bold;
+    align-self: center;
+}

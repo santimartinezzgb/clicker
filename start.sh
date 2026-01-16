@@ -1,74 +1,55 @@
 #!/bin/bash
+# Colores
+GREEN1='\033[0;32m' GREEN2='\033[1;32m' BLUE='\033[0;34m' RED='\033[0;31m' YELLOW='\033[1;33m' N='\033[0m'
 
-# Colores para output
-GREEN='\033[0;32m'
-BLUE='\033[0;34m'
-RED='\033[0;31m'
-YELLOW='\033[1;33m'
-NC='\033[0m'
-
-echo -e "${BLUE}Iniciando aplicación Clicker...${NC}"
-
-# Función para limpiar procesos al salir
+# Limpieza al salir
 cleanup() {
-    echo -e "\n${RED}Deteniendo todos los procesos...${NC}"
-    # Matar todos los procesos hijos
-    pkill -P $$ 2>/dev/null
-    # Matar procesos específicos por si acaso
-    pkill -f "node api/server.js" 2>/dev/null
-    pkill -f "ng serve" 2>/dev/null
-    pkill -f "electron" 2>/dev/null
+    echo -e "\n${YELLOW}Deteniendo servicios...${N}"
+    kill $API_PID $NG_PID 2>/dev/null
+    pkill -f 'node api/server.js|ng serve|electron' 2>/dev/null
+    echo -e "${GREEN2}✓ Servicios detenidos${N}"
     exit 0
 }
 
-# Capturar señales de interrupción
-trap cleanup SIGINT SIGTERM EXIT
+trap cleanup SIGINT SIGTERM EXIT # Ejecuta cleanup() cuando se presiona Ctrl+C o se cierra la terminal
 
-# Iniciar API en segundo plano
-echo -e "${GREEN}Iniciando servidor API...${NC}"
-node api/server.js > /tmp/clicker-api.log 2>&1 &
-API_PID=$!
+clear
+echo ""
+echo -e "${BLUE}INICIANDO CLICKER...${N}"
+echo ""
 
-# Esperar un momento para que la API inicie
+# Limpiar procesos anteriores
+pkill -f 'node api/server.js|ng serve|electron' 2>/dev/null
+fuser -k 4000/tcp 2>/dev/null
+sleep 1
+
+# Iniciar API
+echo -e "${GREEN1}Iniciando API...${N}"
+node api/server.js &>/dev/null & API_PID=$!
 sleep 2
-
-# Verificar si la API está corriendo
-if ! ps -p $API_PID > /dev/null; then
-    echo -e "${RED}❌ Error al iniciar el servidor API${NC}"
-    echo -e "${YELLOW}Ver log: /tmp/clicker-api.log${NC}"
-    cat /tmp/clicker-api.log
+if ! curl -s http://localhost:4000/api/puntuaciones >/dev/null; then
+    echo -e "${RED}❌ Error al iniciar API${N}"
     exit 1
 fi
+echo -e "${GREEN2}✓ API en puerto 4000${N}"
 
-echo ""
-echo -e "${GREEN}→ API iniciada correctamente en puerto 4000${NC}"
-echo ""
-
-# Iniciar Angular en segundo plano
-echo -e "${GREEN}Iniciando Angular...${NC}"
-ng serve > /tmp/clicker-angular.log 2>&1 &
-NG_PID=$!
-
-# Esperar a que Angular esté listo
-echo -e "${BLUE}Esperando a que Angular compile...${NC}"
-sleep 10
-
-# Verificar si Angular está corriendo
-if ! ps -p $NG_PID > /dev/null; then
-    echo -e "${RED}❌ Error al iniciar Angular${NC}"
-    echo -e "${YELLOW}Ver log: /tmp/clicker-angular.log${NC}"
-    tail -n 20 /tmp/clicker-angular.log
+# Iniciar Angular
+echo -e "${GREEN1}Iniciando Angular...${N}"
+npx ng serve &>/dev/null & NG_PID=$!
+for i in {1..30}; do
+    curl -s http://localhost:4200 >/dev/null && break
+    sleep 2
+done
+if ! curl -s http://localhost:4200 >/dev/null; then
+    echo -e "${RED}❌ Angular no respondió${N}"
     exit 1
 fi
-
-echo ""
-echo -e "${GREEN}→ Angular iniciado en http://localhost:4200${NC}"
-echo ""
+echo -e "${GREEN2}✓ Angular en puerto 4200${N}"
 
 # Iniciar Electron
-echo -e "${GREEN}Iniciando Electron...${NC}"
-ELECTRON_START_URL=http://localhost:4200 npx electron .
+echo -e "${GREEN1}Iniciando Electron...${N}"
+ELECTRON_START_URL=http://localhost:4200 npx electron . --no-sandbox &
+ELECTRON_PID=$!
 
-# Cuando Electron se cierre, limpiar todo
-cleanup
-
+echo -e "${GREEN2}✓ Aplicación iniciada${N}\n"
+wait $ELECTRON_PID

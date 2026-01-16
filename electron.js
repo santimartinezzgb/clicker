@@ -9,9 +9,12 @@ const __dirname = path.dirname(__filename);
 let mainWindow;
 
 function createWindow() {
+
     mainWindow = new BrowserWindow({
-        width: 1200,
-        height: 800,
+        width: 1920,
+        height: 1080,
+        center: true,
+        resizable: true, // Permitir al usuario ajustar si es necesario
         webPreferences: {
             nodeIntegration: true,
             contextIsolation: false

@@ -1,0 +1,14 @@
+<div id="contenedor_menu">
+    <div class="botones_menu">
+        <button (click)="navigateToGame()" class="boton_icono">
+            <img src="/iconoJuego.svg" alt="Jugar" />
+        </button>
+        <button (click)="navigateToRanking()" class="boton_icono">
+            <img src="/ranking.svg" alt="Ranking" />
+        </button>
+    </div>
+
+    <button (click)="exitApp()" id="boton_volver" (mouseenter)="onMouseEnterSalir()" (mouseleave)="onMouseLeaveSalir()">
+        <img [src]="iconoPuerta" alt="Volver" />
+    </button>
+</div>
