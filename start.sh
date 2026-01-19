@@ -11,7 +11,7 @@ cleanup() {
     exit 0
 }
 
-trap cleanup SIGINT SIGTERM EXIT # Ejecuta cleanup() cuando se presiona Ctrl+C o se cierra la terminal
+trap cleanup SIGINT SIGTERM EXIT
 
 clear
 echo ""

@@ -1,11 +1,32 @@
+#enlace_simpsons_api {
+    color: white;
+    margin-top: 10px;
+    font-size: 14px;
+
+    position: absolute;
+    top: 25%;
+    left: 70%;
+}
+
+
+
+#contenedor_screen {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: black;
+}
+
 #contenedor_ranking {
     display: flex;
     flex-direction: column;
+    justify-content: center;
     align-items: center;
-    width: 100%;
+    width: 40%;
     height: 100vh;
     background: black;
-    padding-top: 50px;
     box-sizing: border-box;
 }
 
@@ -49,68 +70,54 @@
 #fila_tabla_encabezado {
     font-weight: bold;
     display: flex;
-    justify-content: space-around;
+    justify-content: space-evenly;
     align-items: center;
     height: 50px;
-    background-color: burlywood;
-    position: sticky;
-    top: 0;
-    z-index: 10;
+    background-color: rgb(0, 0, 0);
+    color: white;
+    width: 100%;
 }
 
-.fila_tabla {
+.fila_tabla_jugadores {
     display: flex;
-    justify-content: space-around;
+    justify-content: space-evenly;
     align-items: center;
     height: 50px;
     border-bottom: 1px solid #ddd;
+    background: black;
+    color: white;
     width: 100%;
-    transition: background-color 0.2s;
+    transition: background-color 1s;
 }
 
-/* Destacar top 3 */
-.fila_tabla.posicion-1 {
+/* TOP 3 */
+.fila_tabla_jugadores.posicion-1 {
     background-color: gold;
+    color: black;
     font-weight: bold;
-    font-size: 1.3rem;
+    font-size: 20px;
 }
 
-.fila_tabla.posicion-2 {
+.fila_tabla_jugadores.posicion-2 {
     background-color: rgb(189, 189, 189);
     font-weight: bold;
-    font-size: 1.3rem;
+    color: black;
+    font-size: 20px;
 }
 
-.fila_tabla.posicion-3 {
+.fila_tabla_jugadores.posicion-3 {
     background-color: burlywood;
+    color: black;
     font-weight: bold;
-    font-size: 1.3rem;
+    font-size: 20px;
 }
 
-
-.celda_tabla {
-    flex: 1;
-    text-align: center;
-    padding: 5px;
+.fila_tabla_jugadores:hover {
+    transform: scale(1.02);
+    cursor: pointer;
+    background-color: #444;
 }
 
-.celda_posicion {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-}
-
-
-.celda_nombre {
-    flex: 2;
-    font-weight: 500;
-}
-
-.celda_puntos {
-    font-weight: bold;
-    color: #333;
-}
 
 /* Mensaje de estado (cargando/vacío) */
 .mensaje_estado {
@@ -118,8 +125,27 @@
     padding: 40px;
     text-align: center;
     color: #666;
-    font-size: 1.2rem;
+    font-size: 20px;
 }
+
+.celda {
+    flex: 1;
+    text-align: center;
+}
+
+.celda-foto {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.foto-jugador {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
 
 #boton_volver {
     position: absolute;
@@ -139,4 +165,38 @@
 
 #boton_volver:hover img {
     transform: scale(1.1);
+}
+
+#contenedor_jugador_top_uno {
+    width: 20%;
+    height: 40%;
+    border: 4px solid white;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+    font-weight: bold;
+    color: rgb(255, 255, 255);
+}
+
+
+#contenedor_jugador_top_uno img {
+    width: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+#contenedor_jugador_top_uno h1 {
+    text-align: center;
+}
+
+#contenedor_jugador_top_uno p {
+    text-align: center;
+}
+
+#contenedor_jugador_top_uno.top_uno {
+    font-size: 22px;
 }

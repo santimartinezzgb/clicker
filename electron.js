@@ -14,7 +14,7 @@ function createWindow() {
         width: 1920,
         height: 1080,
         center: true,
-        resizable: true, // Permitir al usuario ajustar si es necesario
+        resizable: true,
         webPreferences: {
             nodeIntegration: true,
             contextIsolation: false

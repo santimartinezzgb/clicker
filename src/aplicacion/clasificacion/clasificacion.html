@@ -1,37 +1,58 @@
-<div id="contenedor_ranking">
-    <section id="seccion_titulo">
-        <h1>TOP 10 CLASIFICACIÓN</h1>
-    </section>
+<div id="contenedor_screen">
+    <div id="contenedor_ranking">
+        <section id="seccion_titulo">
+            <h1>TOP 10 CLASIFICACIÓN</h1>
+        </section>
 
-    <section id="seccion_tabla_puntuaciones">
-        <div id="tabla_puntuaciones">
-            <div id="fila_tabla_encabezado">
-                <div class="celda_tabla celda_posicion">Posición</div>
-                <div class="celda_tabla celda_nombre">Usuario</div>
-                <div class="celda_tabla celda_puntos">Clicks</div>
+        <section id="seccion_tabla_puntuaciones">
+            <div id="tabla_puntuaciones">
+                <div id="fila_tabla_encabezado">
+                    <div class="celda">Posición</div>
+                    <div class="celda">Foto</div>
+                    <div class="celda">Usuario</div>
+                    <div class="celda">Clicks</div>
+                </div>
+
+                <!-- Sin puntuaciones -->
+                <div *ngIf="puntuaciones.length === 0" class="mensaje_estado">
+                    <p>No hay puntuaciones registradas aún</p>
+                </div>
+
+                <!-- Lista de puntuaciones -->
+                <div class="fila_tabla_jugadores" *ngFor="
+                let puntuacion of puntuaciones;
+                let i = index" [class.posicion-1]="i === 0" [class.posicion-2]="i === 1" [class.posicion-3]="i === 2">
+                    <div class="celda">{{ i + 1 }}</div>
+                    <div class="celda celda-foto">
+                        <img *ngIf="puntuacion.foto" [src]="puntuacion.foto" alt="{{ puntuacion.nombre }}"
+                            class="foto-jugador" />
+                        <div *ngIf="!puntuacion.foto">...</div>
+                    </div>
+                    <div class="celda">{{ puntuacion.nombre }}</div>
+                    <div class="celda">{{ puntuacion.puntos }}</div>
+                </div>
             </div>
+        </section>
 
-            <!-- Estado de carga -->
-            <div *ngIf="cargando" class="mensaje_estado">
-                <p>Cargando puntuaciones...</p>
-            </div>
+        <button (click)="exitApp()" id="boton_volver" (mouseenter)="onMouseEnterSalir()"
+            (mouseleave)="onMouseLeaveSalir()">
+            <img [src]="iconoPuerta" alt="Volver" />
+        </button>
+    </div>
 
-            <!-- Sin puntuaciones -->
-            <div *ngIf="!cargando && puntuaciones.length === 0" class="mensaje_estado">
-                <p>No hay puntuaciones registradas aún</p>
-            </div>
+    <div id="contenedor_jugador_top_uno" *ngFor="let puntuacion of puntuaciones.slice(0,1);" [class.top_uno]="true">
 
-            <!-- Lista de puntuaciones -->
-            <div class="fila_tabla" *ngFor="let puntuacion of puntuaciones; let i = index" [class.posicion-1]="i === 0"
-                [class.posicion-2]="i === 1" [class.posicion-3]="i === 2">
-                <div class="celda_tabla celda_posicion">{{ i + 1 }}</div>
-                <div class="celda_tabla celda_nombre">{{ puntuacion.nombre }}</div>
-                <div class="celda_tabla celda_puntos">{{ puntuacion.puntos }}</div>
-            </div>
-        </div>
-    </section>
 
-    <button (click)="exitApp()" id="boton_volver" (mouseenter)="onMouseEnterSalir()" (mouseleave)="onMouseLeaveSalir()">
-        <img [src]="iconoPuerta" alt="Volver" />
-    </button>
+        <img *ngIf="puntuacion.foto" [src]="puntuacion.foto" />
+        <div *ngIf="!puntuacion.foto">...</div>
+
+
+        <h1>{{ puntuacion.nombre.toLocaleUpperCase() }}</h1>
+        <p> {{ puntuacion.puntos }} clicks</p>
+
+    </div>
+
+    <a href="https://thesimpsonsapi.com" id="enlace_simpsons_api">
+        Imágenes por The Simpsons API
+    </a>
 </div>
