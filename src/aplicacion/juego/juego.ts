@@ -65,6 +65,11 @@ export class JuegoComponent implements AfterViewInit {
             return;
         }
 
+        if (this.nombreUsuario.trim().length > 15) {
+            alert('El nombre debe tener menos de 15 caracteres');
+            return;
+        }
+
         this.guardando = true;
         this.cdr.detectChanges();
         this.http.post('http://localhost:4000/api/puntuaciones', {
