@@ -6,6 +6,7 @@
 
         <section id="seccion_tabla_puntuaciones">
             <div id="tabla_puntuaciones">
+
                 <div id="fila_tabla_encabezado">
                     <div class="celda">Posición</div>
                     <div class="celda">Foto</div>
@@ -42,14 +43,11 @@
 
     <div id="contenedor_jugador_top_uno" *ngFor="let puntuacion of puntuaciones.slice(0,1);" [class.top_uno]="true">
 
-
         <img *ngIf="puntuacion.foto" [src]="puntuacion.foto" />
         <div *ngIf="!puntuacion.foto">...</div>
 
-
         <h1>{{ puntuacion.nombre.toLocaleUpperCase() }}</h1>
         <p> {{ puntuacion.puntos }} clicks</p>
-
     </div>
 
     <a href="https://thesimpsonsapi.com" id="enlace_simpsons_api">

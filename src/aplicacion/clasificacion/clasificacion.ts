@@ -48,18 +48,12 @@ export class ClasificacionComponent implements OnInit {
         });
     }
 
-    obtenerFotoRandom(): number {
-        const randomId = Math.floor(Math.random() * 50) + 1;
-        return randomId;
-    }
-
     async cargarFotosSimpson(): Promise<void> {
-
 
         for (let i = 0; i < this.puntuaciones.length; i++) {
             try {
-                const characterId = this.obtenerFotoRandom();
-                this.puntuaciones[i].foto = await this.obtenerFotoSimpson(characterId);
+                const idJugador = this.puntuaciones[i].id;
+                this.puntuaciones[i].foto = await this.obtenerFotoSimpson(idJugador);
             } catch (err) {
                 console.error('Error al obtener foto de Simpson', err);
                 this.puntuaciones[i].foto = '';
@@ -68,7 +62,7 @@ export class ClasificacionComponent implements OnInit {
         }
     }
 
-    obtenerFotoSimpson = (characterId: number) => fetch(`${this.API_URL}/characters/${characterId}`)
+    obtenerFotoSimpson = (idJugador: number) => fetch(`${this.API_URL}/characters/${idJugador}`)
         .then(response => response.json())
         .then(character => {
             return `https://cdn.thesimpsonsapi.com/500${character.portrait_path}`;
@@ -92,5 +86,4 @@ export class ClasificacionComponent implements OnInit {
     exitApp() {
         this.router.navigate(['/menu']);
     }
-
 }
