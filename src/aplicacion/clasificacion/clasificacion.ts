@@ -22,7 +22,11 @@ export class ClasificacionComponent implements OnInit {
     puntuaciones: Puntuacion[] = [];
     cargando: boolean = true;
     iconoPuerta = '/iconoPuertaCerrada.svg';
-    API_URL = 'https://thesimpsonsapi.com/api';
+    API_URL_PUNTUACIONES = 'http://localhost:4000/api/puntuaciones';
+    API_URL_ELIMINAR_PUNTUACIONES = 'http://localhost:4000/api/puntuaciones/:id';
+    API_URL_SIMPSONS = 'https://thesimpsonsapi.com/api';
+    seleccionEliminarId: number | null = null;
+
 
     constructor(private router: Router, private http: HttpClient, private cdr: ChangeDetectorRef) { }
 
@@ -33,7 +37,7 @@ export class ClasificacionComponent implements OnInit {
     obtenerPuntuaciones(): void {
         this.cargando = true;
 
-        this.http.get<Puntuacion[]>('http://localhost:4000/api/puntuaciones').subscribe({
+        this.http.get<Puntuacion[]>(this.API_URL_PUNTUACIONES).subscribe({
             next: async (data) => {
                 this.puntuaciones = data;
                 await this.cargarFotosSimpson();
@@ -44,6 +48,34 @@ export class ClasificacionComponent implements OnInit {
                 console.error('Error al obtener puntuaciones', err);
                 this.cargando = false;
                 this.cdr.detectChanges();
+            }
+        });
+    }
+
+    solicitarEliminar(id: number): void {
+        this.seleccionEliminarId = id;
+        this.cdr.detectChanges();
+    }
+
+    cancelarEliminar(): void {
+        this.seleccionEliminarId = null;
+        this.cdr.detectChanges();
+    }
+
+    confirmarEliminar(id: number): void {
+        this.eliminarPuntuacion(id);
+        this.seleccionEliminarId = null;
+    }
+
+    eliminarPuntuacion(id: number): void {
+        const url = `${this.API_URL_PUNTUACIONES}/${id}`;
+        this.http.delete(url).subscribe({
+            next: () => {
+                this.puntuaciones = this.puntuaciones.filter(p => p.id !== id);
+                this.cdr.detectChanges();
+            },
+            error: (err) => {
+                console.error('Error al eliminar puntuación', err);
             }
         });
     }
@@ -62,7 +94,7 @@ export class ClasificacionComponent implements OnInit {
         }
     }
 
-    obtenerFotoSimpson = (idJugador: number) => fetch(`${this.API_URL}/characters/${idJugador}`)
+    obtenerFotoSimpson = (idJugador: number) => fetch(`${this.API_URL_SIMPSONS}/characters/${idJugador}`)
         .then(response => response.json())
         .then(character => {
             return `https://cdn.thesimpsonsapi.com/500${character.portrait_path}`;

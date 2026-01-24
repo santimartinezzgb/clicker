@@ -1,0 +1,23 @@
+directories:
+  output: release
+  buildResources: build
+appId: com.orto.clicker
+productName: Clicker
+files:
+  - filter:
+      - electron.js
+      - dist/**
+      - api/**
+      - package.json
+asar: true
+win:
+  target:
+    - nsis
+mac:
+  target:
+    - dmg
+linux:
+  target:
+    - AppImage
+    - deb
+electronVersion: 39.2.7

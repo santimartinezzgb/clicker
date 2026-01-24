@@ -1,6 +1,7 @@
 {
   "name": "clicker",
   "version": "0.0.0",
+  "type": "module",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -10,10 +11,44 @@
     "electron": "electron .",
     "electron-dev": "ELECTRON_START_URL=http://localhost:4200 electron .",
     "build-electron": "ng build --configuration production && electron .",
+    "dist": "ng build --configuration production && electron-builder --publish never",
+    "dist:win": "ng build --configuration production && electron-builder --win --publish never",
+    "dist:mac": "ng build --configuration production && electron-builder --mac --publish never",
+    "dist:linux": "ng build --configuration production && electron-builder --linux --publish never",
     "start-all": "./start.sh",
     "server": "node api/server.js"
   },
   "main": "electron.js",
+  "build": {
+    "appId": "com.orto.clicker",
+    "productName": "Clicker",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron.js",
+      "dist/**",
+      "api/**",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ]
+    }
+  },
   "prettier": {
     "printWidth": 100,
     "singleQuote": true,
@@ -48,6 +83,7 @@
     "@angular/cli": "^21.1.0",
     "@angular/compiler-cli": "^21.1.0",
     "electron": "^39.2.7",
+    "electron-builder": "^25.1.8",
     "jsdom": "^27.1.0",
     "nodemon": "^3.1.11",
     "typescript": "~5.9.2",

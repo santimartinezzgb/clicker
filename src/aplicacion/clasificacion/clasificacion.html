@@ -22,7 +22,8 @@
                 <!-- Lista de puntuaciones -->
                 <div class="fila_tabla_jugadores" *ngFor="
                 let puntuacion of puntuaciones;
-                let i = index" [class.posicion-1]="i === 0" [class.posicion-2]="i === 1" [class.posicion-3]="i === 2">
+                let i = index" (click)="solicitarEliminar(puntuacion.id)" [class.posicion-1]="i === 0"
+                    [class.posicion-2]="i === 1" [class.posicion-3]="i === 2">
                     <div class="celda">{{ i + 1 }}</div>
                     <div class="celda celda-foto">
                         <img *ngIf="puntuacion.foto" [src]="puntuacion.foto" alt="{{ puntuacion.nombre }}"
@@ -30,7 +31,17 @@
                         <div *ngIf="!puntuacion.foto">...</div>
                     </div>
                     <div class="celda">{{ puntuacion.nombre }}</div>
-                    <div class="celda">{{ puntuacion.puntos }}</div>
+                    <div class="celda">
+                        <ng-container *ngIf="seleccionEliminarId !== puntuacion.id; else confirmar">
+                            {{ puntuacion.puntos }}
+                        </ng-container>
+                        <ng-template #confirmar>
+                            <button id="boton_confirmar"
+                                (click)="$event.stopPropagation(); confirmarEliminar(puntuacion.id)">Eliminar</button>
+                            <button id="boton_cancelar"
+                                (click)="$event.stopPropagation(); cancelarEliminar()">Cancelar</button>
+                        </ng-template>
+                    </div>
                 </div>
             </div>
         </section>
