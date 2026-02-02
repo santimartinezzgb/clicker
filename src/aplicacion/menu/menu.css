@@ -50,3 +50,23 @@
 #boton_volver:hover img {
     transform: scale(1.1);
 }
+
+@media (max-width: 768px) {
+    .botones_menu {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .boton_icono img {
+        width: 100px;
+    }
+
+    #boton_volver {
+        bottom: 30px;
+        right: 30px;
+    }
+
+    #boton_volver img {
+        width: 40px;
+    }
+}

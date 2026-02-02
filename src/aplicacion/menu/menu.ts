@@ -11,31 +11,37 @@ import { CommonModule } from '@angular/common';
 })
 export class MenuComponent {
 
-    iconoPuerta = '/iconoPuertaCerrada.svg';
+    // Constantes
+    readonly ICONO_PUERTA_CERRADA = '/iconoPuertaCerrada.svg';
+    readonly ICONO_PUERTA_ABIERTA = '/iconoPuertaAbierta.svg';
+    readonly RUTA_INICIO = '/inicio';
+    readonly RUTA_JUEGO = '/juego';
+    readonly RUTA_CLASIFICACION = '/clasificacion';
 
+    // Variables
+    iconoPuerta = this.ICONO_PUERTA_CERRADA;
+
+    // Constructor
     constructor(private router: Router) { }
 
+    // Métodos
     navigateToGame(): void {
-        this.router.navigate(['/juego']);
+        this.router.navigate([this.RUTA_JUEGO]);
     }
 
     navigateToRanking(): void {
-        this.router.navigate(['/clasificacion']);
-    }
-
-    navigateBack(): void {
-        this.router.navigate(['/']);
+        this.router.navigate([this.RUTA_CLASIFICACION]);
     }
 
     onMouseEnterSalir() {
-        this.iconoPuerta = '/iconoPuertaAbierta.svg';
+        this.iconoPuerta = this.ICONO_PUERTA_ABIERTA;
     }
 
     onMouseLeaveSalir() {
-        this.iconoPuerta = '/iconoPuertaCerrada.svg';
+        this.iconoPuerta = this.ICONO_PUERTA_CERRADA;
     }
 
-    exitApp() {
-        this.router.navigate(['/']);
+    volverInicio() {
+        this.router.navigate([this.RUTA_INICIO]);
     }
 }

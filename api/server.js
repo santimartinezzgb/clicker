@@ -9,6 +9,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const sqlite = sqlite3.verbose();
 const database = "puntuaciones.db";
+const MAX_PUNTUACIONES = 9;
 
 // Conectar a base de datos persistente en la carpeta api
 const dbPath = join(__dirname, database);
@@ -39,7 +40,7 @@ app.use(bodyParser.urlencoded({ extended: true }));
 
 // GET: Obtener todas las puntuaciones
 app.get('/api/puntuaciones', (req, res) => {
-    db.all("SELECT * FROM puntuaciones ORDER BY puntos DESC LIMIT 10", (err, rows) => {
+    db.all("SELECT * FROM puntuaciones ORDER BY puntos DESC LIMIT " + MAX_PUNTUACIONES, (err, rows) => {
         if (err) {
             res.json({ error: err.message });
             return;

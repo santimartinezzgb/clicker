@@ -15,7 +15,9 @@
     display: flex;
     width: 20%;
     height: 15vh;
-    justify-content: space-between;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
     background-color: transparent;
 }
 
@@ -51,8 +53,10 @@
 /* === SECCIÓN CUERPO === */
 #seccion_cuerpo {
     display: flex;
-    width: 20%;
+    width: 40vh;
     height: 40vh;
+    min-width: 20vh;
+    min-height: 20vh;
     justify-content: center;
     align-items: center;
     background-color: transparent;
@@ -64,11 +68,13 @@
 }
 
 #boton_click {
-    width: 300px;
-    height: 300px;
-    font-size: 34px;
-    font-weight: bold;
+    width: 30vh;
+    height: 30vh;
+    min-width: 15vh;
+    min-height: 15vh;
+    font-size: 24px;
     border-radius: 200px;
+    font-weight: bold;
     background: linear-gradient(145deg, #ff6b6b, #ee5a52);
     color: white;
     border: 6px solid #333;
@@ -238,4 +244,56 @@
 
 #boton_volver:hover img {
     transform: scale(1.1);
+}
+
+@media (max-width: 768px) {
+    #seccion_cabecera {
+        width: 90%;
+        gap: 10px;
+        flex-direction: column;
+        margin-bottom: 50px;
+    }
+
+    #seccion_cuerpo {
+        width: 50%;
+    }
+
+    #boton_click {
+        width: 40vw;
+        height: 40vw;
+        font-size: 24px;
+        border-radius: 50%;
+    }
+
+    #seccion_botones {
+        gap: 20px;
+    }
+
+    #boton_volver {
+        bottom: 30px;
+        right: 30px;
+    }
+
+    #boton_volver img {
+        width: 40px;
+    }
+
+    /* Ajustes para el modal de guardar */
+    #contenedor_guardar {
+        width: 80%;
+        padding: 20px;
+    }
+
+    #contenedor_guardar h2 {
+        font-size: 1.5rem;
+    }
+
+    .puntuacion_final span {
+        font-size: 1.5rem;
+    }
+
+    .input_nombre {
+        width: 100%;
+        box-sizing: border-box;
+    }
 }

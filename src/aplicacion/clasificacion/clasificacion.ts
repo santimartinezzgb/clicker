@@ -19,17 +19,23 @@ interface Puntuacion {
 })
 export class ClasificacionComponent implements OnInit {
 
+    // Constantes
+    readonly RUTA_MENU = '/menu';
+    readonly ICONO_PUERTA_CERRADA = '/iconoPuertaCerrada.svg';
+    readonly ICONO_PUERTA_ABIERTA = '/iconoPuertaAbierta.svg';
+    readonly API_URL_PUNTUACIONES = 'http://localhost:4000/api/puntuaciones';
+    readonly API_URL_SIMPSONS = 'https://thesimpsonsapi.com/api';
+
+    // Variables
     puntuaciones: Puntuacion[] = [];
     cargando: boolean = true;
-    iconoPuerta = '/iconoPuertaCerrada.svg';
-    API_URL_PUNTUACIONES = 'http://localhost:4000/api/puntuaciones';
-    API_URL_ELIMINAR_PUNTUACIONES = 'http://localhost:4000/api/puntuaciones/:id';
-    API_URL_SIMPSONS = 'https://thesimpsonsapi.com/api';
+    iconoPuerta = this.ICONO_PUERTA_CERRADA;
     seleccionEliminarId: number | null = null;
 
-
+    // Constructor
     constructor(private router: Router, private http: HttpClient, private cdr: ChangeDetectorRef) { }
 
+    // Métodos
     ngOnInit(): void {
         this.obtenerPuntuaciones();
     }
@@ -101,21 +107,17 @@ export class ClasificacionComponent implements OnInit {
         });
 
 
-    navigateBack(): void {
-        this.router.navigate(['/menu']);
-    }
-
     onMouseEnterSalir() {
-        this.iconoPuerta = '/iconoPuertaAbierta.svg';
+        this.iconoPuerta = this.ICONO_PUERTA_ABIERTA;
         this.cdr.detectChanges();
     }
 
     onMouseLeaveSalir() {
-        this.iconoPuerta = '/iconoPuertaCerrada.svg';
+        this.iconoPuerta = this.ICONO_PUERTA_CERRADA;
         this.cdr.detectChanges();
     }
 
-    exitApp() {
-        this.router.navigate(['/menu']);
+    salir() {
+        this.router.navigate([this.RUTA_MENU]);
     }
 }

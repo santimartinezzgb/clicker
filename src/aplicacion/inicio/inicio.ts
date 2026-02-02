@@ -10,26 +10,34 @@ import { CommonModule } from '@angular/common';
     styleUrl: './inicio.css'
 })
 export class InicioComponent {
-    iconoPuerta: string = '/iconoPuertaCerrada.svg';
 
+    // Constantes
+    readonly RUTA_MENU = '/menu';
+    readonly ICONO_PUERTA_CERRADA = '/iconoPuertaCerrada.svg';
+    readonly ICONO_PUERTA_ABIERTA = '/iconoPuertaAbierta.svg';
+
+    // Variables
+    iconoPuerta = this.ICONO_PUERTA_CERRADA;
+
+    // Constructor
     constructor(private router: Router, private cdr: ChangeDetectorRef) { }
 
+    // Métodos
     navigateToMenu() {
-        this.router.navigate(['/menu']);
+        this.router.navigate([this.RUTA_MENU]);
     }
 
     onMouseEnterSalir() {
-        this.iconoPuerta = '/iconoPuertaAbierta.svg';
+        this.iconoPuerta = this.ICONO_PUERTA_ABIERTA;
         this.cdr.detectChanges();
     }
 
     onMouseLeaveSalir() {
-        this.iconoPuerta = '/iconoPuertaCerrada.svg';
+        this.iconoPuerta = this.ICONO_PUERTA_CERRADA;
         this.cdr.detectChanges();
     }
 
     exitApp() {
-        console.log('Exiting app...');
         window.close();
     }
 }

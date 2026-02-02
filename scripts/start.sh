@@ -25,10 +25,15 @@ sleep 1
 
 # Iniciar API
 echo -e "${GREEN1}Iniciando API...${N}"
-node api/server.js &>/dev/null & API_PID=$!
-sleep 2
+node ../api/server.js &> ./api.log & API_PID=$!
+for i in {1..30}; do
+    curl -s http://localhost:4000/api/puntuaciones >/dev/null && break
+    sleep 2
+done
 if ! curl -s http://localhost:4000/api/puntuaciones >/dev/null; then
-    echo -e "${RED}❌ Error al iniciar API${N}"
+    echo -e "${RED}❌ Error al iniciar API — revisa ${GREEN2}$(pwd)/api.log${N}"
+    echo "Últimas líneas de logs:"
+    tail -n 100 ./api.log || true
     exit 1
 fi
 echo -e "${GREEN2}✓ API en puerto 4000${N}"
@@ -48,7 +53,10 @@ echo -e "${GREEN2}✓ Angular en puerto 4200${N}"
 
 # Iniciar Electron
 echo -e "${GREEN1}Iniciando Electron...${N}"
-ELECTRON_START_URL=http://localhost:4200 npx electron . --no-sandbox &
+(
+    cd ..
+    ELECTRON_START_URL=http://localhost:4200 npx electron . --no-sandbox
+) &
 ELECTRON_PID=$!
 
 echo -e "${GREEN2}✓ Aplicación iniciada${N}\n"

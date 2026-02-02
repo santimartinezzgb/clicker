@@ -45,3 +45,18 @@
 #boton_salir:hover img {
     transform: scale(1.1);
 }
+
+@media (max-width: 768px) {
+    #boton_inicio img {
+        width: 120px;
+    }
+
+    #boton_salir {
+        bottom: 30px;
+        right: 30px;
+    }
+
+    #boton_salir img {
+        width: 40px;
+    }
+}

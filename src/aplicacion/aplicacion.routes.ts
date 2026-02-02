@@ -5,7 +5,8 @@ import { JuegoComponent } from './juego/juego';
 import { ClasificacionComponent } from './clasificacion/clasificacion';
 
 export const routes: Routes = [
-    { path: '', component: InicioComponent },
+    { path: 'inicio', component: InicioComponent },
+    { path: '', redirectTo: '/inicio', pathMatch: 'full' },
     { path: 'menu', component: MenuComponent },
     { path: 'juego', component: JuegoComponent },
     { path: 'clasificacion', component: ClasificacionComponent }

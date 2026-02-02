@@ -17,27 +17,35 @@ export class JuegoComponent implements AfterViewInit {
     @ViewChild('tiempo') tiempoRef!: ElementRef;
     @ViewChild('boton_volver') boton_volver!: ElementRef;
 
+    // Constantes
+    readonly NOMBRE_MAX_CARACTERES = 15;
+    readonly TIEMPO_INICIAL = 10;
+    readonly RUTA_MENU = '/menu';
+    readonly URL_API_PUNTUACIONES = 'http://localhost:4000/api/puntuaciones';
+    readonly ICONO_PUERTA_CERRADA = '/iconoPuertaCerrada.svg';
+    readonly ICONO_PUERTA_ABIERTA = '/iconoPuertaAbierta.svg';
+
+    // Variables
     valor: number = 0;
-    tiempo: number = 10;
+    tiempo: number = this.TIEMPO_INICIAL;
     clicksFinales: number = 0;
     nombreUsuario: string = "";
     mostrarGuardar: boolean = false;
     guardando: boolean = false;
     partidaActiva: boolean = false;
-    iconoPuerta = '/iconoPuertaCerrada.svg';
+    iconoPuerta: string = this.ICONO_PUERTA_CERRADA;
 
+    // Getters
     get temporizador(): string {
         const minutos = Math.floor(this.tiempo / 60);
         const segundos = this.tiempo % 60;
         return `${minutos.toString().padStart(2, '0')}:${segundos.toString().padStart(2, '0')}`;
     }
 
+    // Constructor
     constructor(private renderer: Renderer2, private cdr: ChangeDetectorRef, private zone: NgZone, private http: HttpClient, private router: Router) { }
 
-    navigateBack(): void {
-        this.router.navigate(['/menu']);
-    }
-
+    // Métodos
     ngAfterViewInit(): void {
     }
 
@@ -65,14 +73,14 @@ export class JuegoComponent implements AfterViewInit {
             return;
         }
 
-        if (this.nombreUsuario.trim().length > 15) {
-            alert('El nombre debe tener menos de 15 caracteres');
+        if (this.nombreUsuario.trim().length > this.NOMBRE_MAX_CARACTERES) {
+            alert(`El nombre debe tener menos de ${this.NOMBRE_MAX_CARACTERES} caracteres`);
             return;
         }
 
         this.guardando = true;
         this.cdr.detectChanges();
-        this.http.post('http://localhost:4000/api/puntuaciones', {
+        this.http.post(this.URL_API_PUNTUACIONES, {
             nombre: this.nombreUsuario,
             puntos: this.valor
         }).subscribe({
@@ -122,19 +130,19 @@ export class JuegoComponent implements AfterViewInit {
 
     reiniciarMarcadores(): void {
         this.valor = 0;
-        this.tiempo = 10;
+        this.tiempo = this.TIEMPO_INICIAL;
     }
     onMouseEnterSalir() {
-        this.iconoPuerta = '/iconoPuertaAbierta.svg';
+        this.iconoPuerta = this.ICONO_PUERTA_ABIERTA;
         this.cdr.detectChanges();
     }
 
     onMouseLeaveSalir() {
-        this.iconoPuerta = '/iconoPuertaCerrada.svg';
+        this.iconoPuerta = this.ICONO_PUERTA_CERRADA;
         this.cdr.detectChanges();
     }
 
-    exitApp() {
-        this.router.navigate(['/menu']);
+    salir(): void {
+        this.router.navigate([this.RUTA_MENU]);
     }
 }

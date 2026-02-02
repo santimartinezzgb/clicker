@@ -26,6 +26,8 @@
     align-items: center;
     width: 40%;
     height: 100vh;
+    min-width: 50vh;
+    min-height: 50vh;
     background: black;
     box-sizing: border-box;
 }
@@ -58,12 +60,12 @@
     border-style: solid;
     border-color: white;
     border-radius: 0 0 10px 10px;
-    padding-top: 20px;
+    padding-top: 10px;
     overflow-y: auto;
 }
 
 #tabla_puntuaciones {
-    background: white;
+    background: rgb(0, 0, 0);
     width: 90%;
 }
 
@@ -72,7 +74,8 @@
     display: flex;
     justify-content: space-evenly;
     align-items: center;
-    height: 75px;
+    gap: 20px;
+    height: 50px;
     background-color: rgb(0, 0, 0);
     color: white;
     width: 100%;
@@ -82,12 +85,17 @@
     display: flex;
     justify-content: space-evenly;
     align-items: center;
+    gap: 20px;
     height: 60px;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid #000000;
     background: black;
     color: white;
     width: 100%;
     transition: all 0.2s;
+    margin: 5px;
+    font-weight: bold;
+    border: 2px solid white;
+    border-radius: 10px;
 }
 
 /* TOP 3 */
@@ -96,6 +104,8 @@
     color: black;
     font-weight: bold;
     font-size: 20px;
+    border-radius: 10px;
+    border: 2px solid rgb(145, 123, 0);
 }
 
 .fila_tabla_jugadores.posicion-2 {
@@ -103,6 +113,8 @@
     font-weight: bold;
     color: black;
     font-size: 20px;
+    border-radius: 10px;
+    border: 2px solid rgb(121, 121, 121);
 }
 
 .fila_tabla_jugadores.posicion-3 {
@@ -110,6 +122,8 @@
     color: black;
     font-weight: bold;
     font-size: 20px;
+    border-radius: 10px;
+    border: 2px solid rgb(168, 112, 40);
 }
 
 .fila_tabla_jugadores:hover {
@@ -222,4 +236,40 @@
 
 #contenedor_jugador_top_uno.top_uno {
     font-size: 22px;
+}
+
+@media (max-width: 768px) {
+    #contenedor_ranking {
+        width: 100%;
+        height: auto;
+        padding-top: 50px;
+    }
+
+    #seccion_titulo {
+        width: 95%;
+        height: auto;
+        padding: 10px 0;
+    }
+
+    #seccion_tabla_puntuaciones {
+        width: 95%;
+        height: 60vh;
+    }
+
+    #contenedor_jugador_top_uno {
+        display: none;
+    }
+
+    #boton_volver {
+        bottom: 20px;
+        right: 20px;
+    }
+
+    #boton_volver img {
+        width: 40px;
+    }
+
+    #enlace_simpsons_api {
+        display: none;
+    }
 }
