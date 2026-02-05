@@ -18,6 +18,10 @@ echo ""
 echo -e "${BLUE}INICIANDO CLICKER...${N}"
 echo ""
 
+
+# Ir a la raíz del proyecto (donde está este script)
+cd "$(dirname "$0")/.."
+
 # Limpiar procesos anteriores
 pkill -f 'node api/server.js|ng serve|electron' 2>/dev/null
 fuser -k 4000/tcp 2>/dev/null
@@ -25,22 +29,20 @@ sleep 1
 
 # Iniciar API
 echo -e "${GREEN1}Iniciando API...${N}"
-node ../api/server.js &> ./api.log & API_PID=$!
+node api/server.js & API_PID=$!
 for i in {1..30}; do
     curl -s http://localhost:4000/api/puntuaciones >/dev/null && break
     sleep 2
 done
 if ! curl -s http://localhost:4000/api/puntuaciones >/dev/null; then
-    echo -e "${RED}❌ Error al iniciar API — revisa ${GREEN2}$(pwd)/api.log${N}"
-    echo "Últimas líneas de logs:"
-    tail -n 100 ./api.log || true
+    echo -e "${RED}❌ Error al iniciar API${N}"
     exit 1
 fi
 echo -e "${GREEN2}✓ API en puerto 4000${N}"
 
-# Iniciar Angular
 echo -e "${GREEN1}Iniciando Angular...${N}"
-npx ng serve &>/dev/null & NG_PID=$!
+npx ng serve &>/dev/null &
+NG_PID=$!
 for i in {1..30}; do
     curl -s http://localhost:4200 >/dev/null && break
     sleep 2
@@ -51,12 +53,10 @@ if ! curl -s http://localhost:4200 >/dev/null; then
 fi
 echo -e "${GREEN2}✓ Angular en puerto 4200${N}"
 
+
 # Iniciar Electron
 echo -e "${GREEN1}Iniciando Electron...${N}"
-(
-    cd ..
-    ELECTRON_START_URL=http://localhost:4200 npx electron . --no-sandbox
-) &
+ELECTRON_START_URL=http://localhost:4200 npx electron . --no-sandbox &
 ELECTRON_PID=$!
 
 echo -e "${GREEN2}✓ Aplicación iniciada${N}\n"
