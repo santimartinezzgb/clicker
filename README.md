@@ -90,14 +90,13 @@ scripts\start.bat
 - `npx ng serve` — iniciar Angular.
 - `npm run electron-dev` — iniciar Electron apuntando a Angular.
 
+
 ## API
 - `GET /api/puntuaciones`
 - `POST /api/puntuaciones` (body: `{"nombre": "TuNombre", "puntos": 123}`)
 - `DELETE /api/puntuaciones/:id`
 
 ## Solución de problemas
-- Revisar `scripts/api.log` si la API no arranca.
-- Asegurar que Electron se lanza desde la raíz (los scripts usan `cd ..`).
 - Liberar o cambiar puertos 4000/4200 si están ocupados.
 
 ## Autor

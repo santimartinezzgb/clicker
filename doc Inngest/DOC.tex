@@ -1,0 +1,149 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.5cm}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{listings}
+\usepackage{enumitem}
+
+
+\begin{document}
+
+    % ========================== PORTADA ==========================
+    \begin{titlepage}
+        \centering
+
+        {\Large \textbf{Afondamento}\par}
+        
+        \vspace{2cm}
+        {\Huge \textbf{Aplicación de Inngest a app Clicker}\par}
+        \vspace{0.3cm}
+        {\LARGE Enviar email a nuevo líder\par}
+        
+        \vspace{2cm}
+        \noindent\rule{10cm}{0.4pt}
+        
+        \vspace{2cm}
+        {\Large \textbf{Autor:}\par}
+        \vspace{0.3cm}
+        {\large Santi Martínez\par}
+        
+        \vspace{10cm}
+        {\large \today}
+        
+    \end{titlepage}
+
+    \newpage
+    \renewcommand{\contentsname}{ÍNDICE}
+    \tableofcontents
+
+    \newpage
+    \section{Objetivo}
+    Implementar un sistema de eventos y automatización en la aplicación Clicker para detectar cambios de líder en el ranking de puntuaciones y notificar por email al nuevo líder, utilizando Inngest y Resend.
+
+    Se busca que cada vez que un usuario añada una nueva puntuación, el sistema verifique si esa puntuación es la más alta. Si es así, se enviará un email al nuevo líder notificándole que ha superado al anterior líder. El email incluirá el nombre del nuevo líder, su puntuación y el nombre del líder anterior.
+
+    Antes de seguir avanzando conviene dar una explicación de las dos tecnologías principales utilizadas:
+    \begin{itemize}
+        \item \textbf{Inngest}: Es un framework de orquestación de eventos y automatización de flujos serverless. Permite definir funciones que reaccionan a eventos personalizados, facilitando la creación de automatizaciones sin necesidad de gestionar infraestructura.
+        \item \textbf{Resend}: Es un servicio de envío de emails transaccionales, utilizado para enviar notificaciones por email de manera sencilla y eficiente. En este caso, se utiliza para notificar al nuevo líder cuando supera al anterior.
+    \end{itemize}
+
+    Además, la propia aplicación de clicker es una aplicación de escritorio construida con Angular y Electron, que se comunica con un backend Express para gestionar las puntuaciones almacenadas en una base de datos SQLite.
+
+    \begin{tcolorbox}
+        \textbf{Objetivo}: Detectar cambios de líder en el ranking de puntuaciones y notificar por email al nuevo líder utilizando Inngest y Resend.
+    \end{tcolorbox}
+
+    \newpage
+    \section{Arquitectura y ubicación de Inngest}
+    El backend Express (ver \textbf{api/server.js}) expone la API REST y monta el middleware de Inngest en \\textbf{/api/inngest}.
+
+    \begin{center}
+        \includegraphics[width=0.8\textwidth]{images/orden-middlewares.png}
+    \end{center}
+
+    \textbf{MUY IMPORTANTE EL ORDEN:} La importancia de este orden radica en que el middleware de Inngest debe estar después de la configuración para que pueda procesar correctamente las solicitudes entrantes. Si se colocara antes, Inngest no podría interpretar los datos de la solicitud, provocando errores al intentar manejar los eventos.
+
+
+    \begin{center}
+        \includegraphics[width=1\textwidth]{images/envio-a-inngest.png}
+    \end{center}
+
+    Cuando se añade una nueva puntuación, el backend envía un evento a Inngest. Si la puntuación es la más alta, Inngest envía un email usando Resend.
+
+    Inizializar el método cambioLider con el evento app/score.added, que se ejecuta cada vez que se añade una nueva puntuación.
+    \begin{center}
+
+        \vspace{0.3cm}
+        \includegraphics[width=1\textwidth]{images/metodo-inngest.png}
+        \vspace{0.3cm}
+        \includegraphics[width=1\textwidth]{images/logica-ranking.png}
+        \vspace{0.3cm}
+        \includegraphics[width=1\textwidth]{images/enviar-email.png}
+    \end{center}
+
+
+    \newpage
+    \section{Flujo de Trabajo de Inngest}
+
+    Este apartado describe el ciclo de vida del evento de puntuación, desde la interacción inicial en el cliente hasta la ejecución de tareas asíncronas orquestadas por Inngest.
+
+    \begin{enumerate}
+        \item \textbf{Registro de Actividad:} El usuario envía una nueva puntuación a través de la interfaz de la aplicación (Angular/Electron).
+        \item \textbf{Persistencia en API:} El servidor Express recibe la petición \textbf{POST /api/puntuaciones} y consolida el registro en la base de datos \textbf{SQLite}.
+        \item \textbf{Emisión del Evento:} Tras la persistencia exitosa, la API dispara el evento \textbf{app/score.added} hacia el servidor de Inngest.
+        \item \textbf{cambioLider} Inngest intercepta el evento y ejecuta una función definida en pasos:
+        \begin{itemize}
+            \item \textbf{Evaluación de Ranking:} Consulta la base de datos para determinar si el nuevo registro ha superado al líder actual.
+            \item \textbf{Notificación Asíncrona:} Si se confirma el cambio de liderazgo, se activa un paso de ejecución (textbf{step.run}) para el envío de un correo electrónico mediante \textbf{Resend}.
+        \end{itemize}
+        \item \textbf{Confirmación al Usuario:} El nuevo líder recibe una notificación personalizada (se recomienda verificar la bandeja de correo no deseado o SPAM).
+    \end{enumerate}
+
+    \newpage
+    \section{Detalles de Implementación Técnica}
+
+    La arquitectura de eventos se basa en los siguientes pilares técnicos para asegurar robustez y escalabilidad:
+
+    \begin{itemize}
+        \item \textbf{Configuración del Middleware:} El middleware de Inngest se integra en Express con posterioridad a los \textit{body-parsers}. Esto garantiza que el servidor de eventos reciba correctamente el cuerpo de las peticiones para su procesamiento.
+        \item \textbf{Idempotencia y Reintentos:} La función \textbf{cambioLider} (ubicada en \textbf{api/inngest.js}) utiliza la abstracción \textbf{step.run}. Esto permite separar la lógica de negocio (ranking) de la lógica de comunicación (email), facilitando reintentos automáticos en caso de fallo en el servicio de mensajería.
+        \item \textbf{Personalización Dinámica:} El contenido del email se genera dinámicamente, extrayendo el nombre y la puntuación del nuevo líder, e identificando explícitamente al usuario que ha sido superado en el ranking.
+        \item \textbf{Gestión de Configuración:} Las variables críticas, como el destinatario de pruebas, remitentes autorizados y asuntos, están centralizadas y configuradas mediante constantes dentro del archivo \textbf{inngest.js}.
+    \end{itemize}
+
+    \newpage
+    \section{Seguridad y buenas prácticas}
+    \begin{itemize}
+        \item El email de Resend debe ser el de la cuenta del usuario en Resend.
+        \item La base de datos se abre y cierra en cada paso para evitar hilos muertos \textbf{db.close()}.
+        \item El sistema es extensible: se pueden añadir más eventos y automatizaciones fácilmente.
+    \end{itemize}
+
+    \section{Posibles mejoras}
+    \begin{itemize}
+        \item Añadir logs y dashboard de eventos con Inngest Cloud.
+        \item Permitir múltiples destinatarios o notificaciones push.
+        \item Integración con otros servicios de automatización.
+    \end{itemize}
+
+    \newpage
+    \section{Conclusión}
+    Es una tecnología interesante, sobre todo por la facilidad de implementación de posibles mejoras a aplicaciones existentes y futuras. Sin embargo, para una app pequeña como esta, un simple nodemailer podría ser suficiente; Inngest es más útil en entornos de mayor infraestructura o aplicaciones más grandes.
+
+    \newpage
+    \section{Referencias}
+    \begin{itemize}
+        \item \href{https://www.inngest.com/docs}{Inngest Docs}
+        \item \href{https://resend.com/docs}{Resend Docs}
+        \item Código fuente propio: \textbf{api/inngest.js}, \textbf{api/server.js}
+    \end{itemize}
+
+\end{document}
