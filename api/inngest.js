@@ -4,10 +4,12 @@ import sqlite3 from "sqlite3";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 import { Resend } from "resend";
+import "dotenv/config";
+dotenv.config();
 
 // VARIABLES DE CONFIGURACIÓN
 const baseDeDatos = "puntuaciones.db"; // La base de datos dentro de api/ para evitar problemas de rutas con Inngest
-const resend = new Resend("re_cKzz8PbS_6rq7FvJuZdU2JW8Rxbk1gfsG");
+const resend = new Resend(KEY_RESEND);
 export const inngest = new Inngest({ id: "clicker-app" });
 const destinatarioEmail = "TU_EMAIL_AQUI"; // Reemplaza con tu email. IMPORTANTE: tiene que ser el email de tu cuenta de Resend ( Resend es un servicio de email transaccional, no es un email genérico, tiene que ser el tuyo para que funcione )
 const asuntoEmail = "TU_ASUNTO_AQUI"; // Reemplaza con el asunto que quieras para el email
